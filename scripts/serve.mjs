@@ -35,7 +35,7 @@ const MVS = '\u180E';
 const NNBSP = '\u202F';
 
 /**
- * Import the built library fresh, so a `bun run build` in another terminal is
+ * Import the built library fresh, so a `pnpm run build` in another terminal is
  * picked up on reload rather than needing a server restart.
  */
 async function loadLibrary() {

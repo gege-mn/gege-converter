@@ -179,7 +179,7 @@ try {
   // reinstalled: the dependency is first-party and pure data, and a full
   // install here would dominate the runtime of the whole loop.
   run('ln', ['-s', resolve(ROOT, 'node_modules'), join(wt, 'node_modules')], wt);
-  run('npx', ['tsc', '-p', 'tsconfig.build.json'], wt);
+  run('pnpm', ['tsc', '-p', 'tsconfig.build.json'], wt);
   before = await dump(join(wt, 'dist'));
 } catch (err) {
   // execFileSync throws an object whose default rendering is a page of buffers.

@@ -70,3 +70,14 @@ bichig.
 Also worth knowing: the package exports `spaceParticles`
 (ᠤᠤ/ᠦᠦ/ᠪᠦᠦ/ᠦᠭᠡᠢ) — words that take a plain space and must **never** be
 MVS-joined. Stage 5–6 must not connector-join them.
+
+## Siblings
+
+- **~/Projects/mongol-bichig** — the shared source of truth: canonical data,
+  reference documents, the agent skills. Script-fact and suffix corrections go
+  there. Install the skills with `pnpx skills add gege-mn/mongol-bichig`.
+- **~/Projects/gege-linter** — validates bichig; this generates it. Stage 8 takes
+  its `lint` as an **injected hook, not an import**.
+- **~/Projects/gege-prism** (private) — the neural model: training, its export,
+  its scorers and docs. It reads this repo's build and fixtures; nothing here
+  imports it. Model work goes there, not here.

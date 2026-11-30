@@ -36,7 +36,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const RULINGS = resolve(ROOT, 'test/rulings.test.ts');
 
 if (!existsSync(resolve(ROOT, 'dist/index.js'))) {
-  console.error('needs a build first: bun run build');
+  console.error('needs a build first: pnpm run build');
   process.exit(1);
 }
 

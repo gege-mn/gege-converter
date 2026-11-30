@@ -137,7 +137,7 @@ What it cost, measured on the 197-form verb gold set:
 
 Nearly the whole "the `toli` tier scores well on verbs" reading was the fixture
 being read back to itself. Verify the fix by grepping the shipped file for
-those ten words: all ten return zero, and gege-prism's `bun run eval:model --gold
+those ten words: all ten return zero, and gege-prism's `pnpm run eval:model --gold
 ../gege-converter/test/fixtures/verb-gold.json` shows the `toli` row at n=1.
 
 ⚠ Neither 53.3% nor 51.9% is the current verb-gold figure — that pair is the

@@ -34,8 +34,26 @@ wrong; several cost real time to learn.
   ~/Projects/mongol-bichig (40 sources; the source of the 45.25%
   encoding-error figure that makes validation a prerequisite for conversion).
 - The deep reference on the script itself lives in ~/Projects/mongol-bichig,
-  installable as a skill: `npx skills add gege-mn/mongol-bichig`. Read it
+  installable as a skill: `pnpx skills add gege-mn/mongol-bichig`. Read it
   there rather than re-deriving script facts here.
+- **Exclude the `toli` tier by name, never by `!== 'guess'`.** Tiers rank
+  `lexicon` > `harvested` > `toli` > `guess`. Wherever code asks "do we already
+  have a real reading, so stop looking", `toli` must be named explicitly; it
+  broke seven reader rulings three separate ways otherwise, and its data was
+  wrong in none of them. A weak tier's damage is the better paths it stops from
+  running. (`!== 'guess'` is still right for "is this attested at all".)
+
+## Authority, in order
+
+1. **`test/rulings.test.ts`** — a bichig reader's verdicts as executable tests,
+   the highest-authority fixture here. Do not re-litigate these.
+2. **The 2026 rulebook** — the adopted national orthography, extracted in
+   mongol-bichig `skills/mongol-bichig/references/national-rule.md` (suffixes:
+   `national-rule-suffixes.md`). Where it speaks it outranks
+   Poppe, the 2015 Цэвэл and any reader answer it contradicts. Where it is
+   silent — encoding, MVS/FVS, PUA, anything Unicode — the reader is still the
+   only authority.
+3. Everything else.
 
 ## Punctuation and digits pass through as ASCII by default (2026-07-27)
 
