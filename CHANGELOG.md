@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+**дүү is degüü.** дүү converts to `degüü`, the younger sibling (owner,
+2026-11-30: «the only correct spelling is degüü when it means 'younger
+sibling'»), so дүүгийн is `degüü-yin`, дүүд `degüü-dü` and дүүтэй `degüütei`.
+It was the harvest's `d1ēü`, the grain measure, which is now the second
+reading. The headwords that begin with дүү (дүүч, дүүрэг, дүүрэн, дүүжин) are
+unchanged.
+
 ## 0.8.1 — 2026-11-09
 
 **мэнд and хүргэе.** «Монгол бахархлын өдрийн мэнд хүргэе!» now converts to

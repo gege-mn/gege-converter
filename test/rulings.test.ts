@@ -1028,3 +1028,33 @@ describe('the toli-release spot check (2026-08-10)', () => {
     same('заламгайн', 'ǰalmaγai-yin');
   });
 });
+
+// Owner, 2026-11-30: «the only correct spelling is degüü when it means 'younger
+// sibling'». The harvested дүү was the grain measure, which stays a reading.
+describe('дүү is degüü (2026-11-30)', () => {
+  it('reads дүү and its case forms as the younger sibling', () => {
+    same('дүү', 'degüü');
+    same('дүүгийн', 'degüü-yin');
+    same('дүүд', 'degüü-dü');
+    same('дүүг', 'degüü-yi');
+    same('дүүгээс', 'degüü-eče');
+    same('дүүгээр', 'degüü-ber');
+    same('дүүтэй', 'degüütei');
+    same('дүүгээ', 'degüü-ben');
+    same('дүүдээ', 'degüü-dü-ben');
+    expect(convert('ах дүү')).toBe(`${toScript('aq-a')} ${toScript('degüü')}`);
+    expect(convert('дүү минь')).toBe(`${toScript('degüü')} ${toScript('mini')}`);
+  });
+
+  it('keeps the grain measure as the other reading', () => {
+    expect(analyze('дүү')[0]?.candidates.map((c) => c.classical)).toEqual(['degüü', 'd1ēü']);
+  });
+
+  it('leaves the words that only begin with дүү', () => {
+    same('дүүч', 'degüči');
+    same('дүүмсэг', 'degümseg');
+    same('дүүрэг', 'degürge');
+    same('дүүрэн', 'dügüreng');
+    same('дүүжин', 'degüǰing');
+  });
+});

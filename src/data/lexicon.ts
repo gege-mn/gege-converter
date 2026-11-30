@@ -656,6 +656,11 @@ export const lexicon: readonly LexiconEntry[] = [
   // no row for, so the form is a row of its own until it does.
   { cyrillic: 'мэнд', classical: 'mendü', gloss: 'greeting, health', freq: 1, hiddenN: false },
   { cyrillic: 'хүргэе', classical: 'kürgey-e', gloss: 'let us convey', freq: 1, hiddenN: false },
+  // Owner, 2026-11-30: «the only correct spelling is degüü when it means
+  // 'younger sibling'». The harvest has only the other дүү, the grain measure;
+  // it is repeated here because a curated key hides the harvested one.
+  { cyrillic: 'дүү', classical: 'degüü', gloss: 'younger sibling', freq: 0.9, hiddenN: false },
+  { cyrillic: 'дүү', classical: 'd1ēü', gloss: 'a grain measure', freq: 0.1, hiddenN: false },
 ];
 
 const buildIndex = (entries: readonly LexiconEntry[]): ReadonlyMap<string, LexiconEntry[]> => {
