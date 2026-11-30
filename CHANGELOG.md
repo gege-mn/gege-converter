@@ -19,6 +19,12 @@ is the sun as before (өглөөний нар, нар мандах, бид на�
 person is read from a list (`src/data/people-plural.ts`), the ending -гч, or a
 capital that can only be a name; a host none of these knows keeps the sun.
 
+**There is no -нэр.** nar is always masculine (owner, 2026-12-01), so the
+feminine plural `ner` is no longer a suffix. эхнэр, which it had split into
+`eke-ner`, is `ekener` again: эхнэрийн `ekener-ün`, эхнэртэй `ekenertei`. нэр
+"name" `ner-e` is unchanged. дүүнэр and эмчнэр, which Cyrillic writes дүү нар
+and эмч нар, are guesses now.
+
 ## 0.8.1 — 2026-11-09
 
 **мэнд and хүргэе.** «Монгол бахархлын өдрийн мэнд хүргэе!» now converts to

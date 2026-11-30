@@ -844,14 +844,13 @@ describe('тогтворгүй н, the rule given 2026-08-06', () => {
     same('бананы', 'banana-yin');
   });
 
-  // ⚠ Regression guard, from the 2026-08-06 audit. The plurals -нар/-нэр/-нууд
+  // ⚠ Regression guard, from the 2026-08-06 audit. The plurals -нар/-нууд
   // also begin with н, and that н is entirely their own (`nar`, `nuγud`). They
   // carry no `after` condition, so nothing else rejects a stem with an н glued
   // on: багшнар was a coin flip between these two at 0.47 each until the
   // trigger was narrowed to `carriesStemN`.
   it('does not read a plural’s own н as the stem’s', () => {
     same('багшнар', 'baγsi-nar');
-    same('эмчнэр', 'emči-ner');
   });
 
   // ⚠ Regression guard, same audit. The н is put back only where the Cyrillic

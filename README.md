@@ -209,7 +209,7 @@ converb, never reflexive `аа` + dative `д`.
 
 ## Data
 
-50,077 stem entries in three tiers, plus 103 nominal suffix rows and 34 verbal
+50,077 stem entries in three tiers, plus 102 nominal suffix rows and 34 verbal
 ones.
 
 | Tier | Rows | What it is |

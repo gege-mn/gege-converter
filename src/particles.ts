@@ -52,7 +52,8 @@
  * (багш нар) and it is the suffix the registry joins with MVS: the owner ruled
  * on 2026-10-23 that -нар/-нэр is "always written apart, after MVS", so багш
  * нар is `baγsi-nar`, what багшнар already was. The same letters are the sun,
- * `naran`, which stays an ordinary word after a plain space.
+ * `naran`, which stays an ordinary word after a plain space. The plural is
+ * always masculine: there is no -нэр (owner, 2026-12-01).
  *
  * The host decides, and nothing else is guessed at: a word for a person
  * (`PEOPLE`, or an agent noun in -гч) or someone's name. Anything else keeps

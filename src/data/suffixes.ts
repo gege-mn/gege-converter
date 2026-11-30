@@ -594,7 +594,6 @@ export const suffixes: readonly SuffixEntry[] = [
     separate: true,
   },
   { cyrillic: 'нар', classical: 'nar', category: 'plural', harmony: 'masculine', separate: true },
-  { cyrillic: 'нэр', classical: 'ner', category: 'plural', harmony: 'feminine', separate: true },
 
   // ---- Cyrillic surface after an и/й-final stem ---------------------------
   //
@@ -794,7 +793,7 @@ export const suffixesEndingIn = (word: string): SuffixEntry[] =>
  * the row spells stem-н plus the after-н genitive -ы/-ий.
  *
  * ⚠ Being н-initial is **not** enough, and assuming it was is a bug this
- * function exists to prevent: the plurals -нар, -нэр, -нууд and -нүүд also
+ * function exists to prevent: the plurals -нар, -нууд and -нүүд also
  * begin with н and that н is entirely their own (`nar`, `nuγud`). They carry no
  * `after` condition, so nothing else would have rejected a stem with an н glued
  * on — багшнар came out as a coin flip between `baγsi-nar` and `baγsin-nar`,

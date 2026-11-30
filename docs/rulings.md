@@ -1901,7 +1901,8 @@ merges into иа (тамхиа, салхиар), which the segmenter misses. Num
 Asked for by the owner on 2026-11-30: багш нар and дүү нар gave the sun.
 
 - **The connector is MVS.** Ruled by the owner on 2026-10-23: "the plural
-  -нар/-нэр is always written apart, after MVS (`baγsi-nar`)". The national rule
+  -нар/-нэр is always written apart, after MVS (`baγsi-nar`)", and confirmed on
+  2026-12-01. The national rule
   has нар written following, as the cases are, and does not name a character;
   the mongol-bichig registry lists nar with the MVS join, and багшнар
   `baγsi-nar` was already a reader's ruling here. The parallel lyrics write a
@@ -1912,14 +1913,22 @@ Asked for by the owner on 2026-11-30: багш нар and дүү нар gave the
   `data/people-plural.ts` the rows. Where the host is in neither, нар is the sun.
 - **What only the sun does outranks the host**: бид нар мандахыг is `bide naran
   manduqu-yi`. жаргах and гарах are not such words, because people do both.
-- **One form after either harmony.** дүү нар is `degüü-nar`. The registry has
-  `ner` for feminine hosts against Cyrillic нэр; every parallel line writes nar
-  for нар after дүү, эгч, бид and тэд. Not asked of a reader.
+- **nar is always masculine.** Ruled by the owner on 2026-12-01: it "is always
+  masculine, has no feminine version". дүү нар is `degüü-nar`, and the -нэр
+  `ner` row is gone from `suffixes.ts`. The row had been reading эхнэр as
+  `eke-ner`, эх and a plural; it is `ekener` again, as Монгол толь and the
+  harvest have it. эмчнэр `emči-ner`, a guard of the 2026-08-06 audit, went with
+  the row, and дүүнэр, эмчнэр and эгчнэр, which Cyrillic writes with нар, are
+  guesses. mongol-bichig's registry still lists `ner`.
+- **хань нар is the plural**, `qani-nar`, and **эд нар is `ed1-nar`** (owner,
+  2026-12-01). **хүн нар and охин нар are the sun**: people write хүмүүс and
+  охид (owner, 2026-12-01).
 
 Over 79,071 lyric lines, 601 changed, all of them with a нар after a person;
 the one doubtful is бид нартай нис. Of the lyric tokens the reference reads as
 the plural, 115 stay the sun here: nearly all are the sun after all (мандах
-нарыг), and 14 or so are people no row names, mostly slang.
+нарыг), and 14 or so are people no row names, mostly slang. Dropping -нэр
+changed 48 lines more, 47 of them эхнэр.
 
-Still open: the hosts -чууд and -чид, which are plural already; хүн нар, охин
-нар and хань нар, which are left the sun; дүүний, the colloquial genitive.
+Still open: the hosts -чууд and -чид, which are plural already; дүүний, the
+colloquial genitive.

@@ -11,8 +11,9 @@ const script = (phrase: string) =>
 const same = (cyrillic: string, classical: string) =>
   expect(convert(cyrillic), `${cyrillic} should be ${classical}`).toBe(script(classical));
 
-// The connector is the owner's ruling of 2026-10-23, the split between the two
-// words Монгол толь's (НАР I and II), the fix the owner's of 2026-11-30.
+// The connector is the owner's ruling of 2026-10-23, confirmed 2026-12-01, when
+// эд нар, хань нар, хүн нар and охин нар were ruled too. The split between the
+// two words is Монгол толь's (НАР I and II).
 describe('нар after a person is the plural', () => {
   it.each([
     ['багш нар', 'baγsi-nar'],
@@ -22,6 +23,9 @@ describe('нар after a person is the plural', () => {
     ['та нар', 'ta-nar'],
     ['бид нар', 'bide-nar'],
     ['тэд нар', 'tede-nar'],
+    ['эд нар', 'ed1-nar'],
+    ['хань нар', 'qani-nar'],
+    ['хань нартай', 'qani-nartai'],
     ['багш нарын', 'baγsi-nar-un'],
     ['багш нарт', 'baγsi-nar-tu'],
     ['багш нарыг', 'baγsi-nar-i'],
@@ -68,6 +72,25 @@ describe('нар after a person is the plural', () => {
   });
 });
 
+// Owner, 2026-12-01: nar "is always masculine, has no feminine version".
+describe('there is no -нэр', () => {
+  it.each([
+    ['эхнэр', 'ekener'],
+    ['эхнэрийн', 'ekener-ün'],
+    ['эхнэртэй', 'ekenertei'],
+    ['нэр', 'ner-e'],
+    ['нэрийн', 'ner-e-yin'],
+  ])('%s', same);
+
+  it('is not peeled off a stem', () => {
+    for (const word of ['дүүнэр', 'эмчнэр', 'эгчнэр']) {
+      for (const candidate of analyze(word)[0]?.candidates ?? []) {
+        expect(candidate.classical).not.toMatch(/-ner/);
+      }
+    }
+  });
+});
+
 describe('нар is the sun everywhere else', () => {
   it.each([
     ['нар', 'naran'],
@@ -81,6 +104,7 @@ describe('нар is the sun everywhere else', () => {
     ['нарыг харах', 'naran-i qaraqu'],
     ['гийгүүлэгч нар', 'geigülügči naran'],
     ['хүн нар', 'kümün naran'],
+    ['охин нар', 'ökin naran'],
     ['Говийн нар', 'γobi-yin naran'],
     ['Говьд нар', 'γobi-du naran'],
     ['Улаан нар', 'ulaγan naran'],

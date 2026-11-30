@@ -9,9 +9,8 @@
  */
 
 /**
- * Cyrillic form → Classical, in romanization. `nar` keeps its vowel after a
- * feminine host (дүү нар is `degüü-nar`), as every reference has it, and takes
- * masculine endings. -тай³ is written `nar+tai`: the caller's
+ * Cyrillic form → Classical, in romanization. `nar` is always masculine
+ * (owner, 2026-12-01): дүү нар is `degüü-nar`, and its endings are masculine. -тай³ is written `nar+tai`: the caller's
  * `stylisticSuffixes` decides the join.
  */
 export const PLURAL_FORMS: ReadonlyMap<string, string> = new Map([
@@ -36,8 +35,9 @@ const words = (text: string): string[] => text.trim().split(/\s+/);
 
 /**
  * Words for people that take нар. Left out on purpose because they also stand
- * before the sun: adjectives (залуу, хөгшин, баян, эрхэм), хүн, од, тэнгэр,
- * хань, охин, монгол, япон, and every word already plural.
+ * before the sun: adjectives (залуу, хөгшин, баян, эрхэм), хүн and охин (ruled
+ * 2026-12-01: people write хүмүүс, охид), од, тэнгэр, монгол, япон, and every
+ * word already plural.
  */
 export const PEOPLE: ReadonlySet<string> = new Set([
   // Pronouns.
@@ -45,7 +45,7 @@ export const PEOPLE: ReadonlySet<string> = new Set([
   // Kin and friends.
   ...words(`
     аав ээж эцэг эмээ өвөө эмэг өвөг ах эгч дүү авга нагац бэр хүргэн бэргэн хүү хөвгүүн
-    ач үеэл бөл эхнэр нөхөр авгай гэргий найз анд банди бацаан баньд
+    ач үеэл бөл хань эхнэр нөхөр авгай гэргий найз анд банди бацаан баньд
     авхай хатагтай ноён ноёнтон гуай
   `),
   // Teaching, medicine, the arts and the press.
