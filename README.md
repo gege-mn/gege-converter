@@ -209,12 +209,12 @@ converb, never reflexive `аа` + dative `д`.
 
 ## Data
 
-50,065 stem entries in three tiers, plus 101 nominal suffix rows and 34 verbal
+50,077 stem entries in three tiers, plus 103 nominal suffix rows and 34 verbal
 ones.
 
 | Tier | Rows | What it is |
 |---|---|---|
-| `lexicon` | 224 | Hand-curated, glossed, reviewed by a bichig reader. |
+| `lexicon` | 236 | Hand-curated, glossed, reviewed by a bichig reader. |
 | `harvested` | 9,048 | Bulk, machine-repaired to correct Unicode. **Unreviewed.** |
 | `toli` | 40,793 | Bulk dictionary headwords, romanized from a galig column. **Unreviewed**, and the tier most likely to disagree with this project. |
 
@@ -316,7 +316,7 @@ for a human reader instead.
 MIT — see `LICENSE`. That grant is written for **code**, and this package is
 mostly not code by weight.
 
-**Data provenance.** Of the 50,065 stem entries, 224 are original to this
+**Data provenance.** Of the 50,077 stem entries, 236 are original to this
 project. The `harvested` tier (9,048) is derived from the output of an existing
 Cyrillic→bichig converter; the `toli` tier (40,793) is derived from the galig
 column of a bundled dictionary database. Both were transformed substantially —

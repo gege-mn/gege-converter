@@ -14,8 +14,8 @@ wins outright rather than competing on prior:
 
 | Tier | Rows | Prior | What it is |
 |---|---|---|---|
-| `lexicon` | 181 | per-row `freq` | Hand-curated, reviewed by a bichig reader. `src/data/lexicon.ts`. |
-| `harvested` | 8,680 | `HARVESTED_PRIOR` 0.5 | harvested from Tungaamal, machine-repaired. **Unreviewed.** `src/data/harvested-lexicon.ts`, GENERATED. |
+| `lexicon` | 236 | per-row `freq` | Hand-curated, reviewed by a bichig reader. `src/data/lexicon.ts`. |
+| `harvested` | 9,048 | `HARVESTED_PRIOR` 0.5 | harvested from Tungaamal, machine-repaired. **Unreviewed.** `src/data/harvested-lexicon.ts`, GENERATED. |
 | `toli` | 41,640 | `TOLI_PRIOR` 0.25 | Headwords from a bundled SQLite dictionary, romanized from its galig column. **Unreviewed, and the largest tier.** `src/data/toli-lexicon.ts`, GENERATED. |
 | `guess` | — | `GUESS_PRIOR` 0.15 | Rule-based fallback in `stem.ts`. |
 
