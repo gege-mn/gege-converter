@@ -45,12 +45,34 @@
  * also not obviously harmony-invariant the way that note implies. One ruled
  * particle goes in; the other waits to be asked. CLAUDE.md's footgun about
  * generalising past what the ask covers is the whole reason for that split.
+ *
+ * ## нар, the plural and the sun
+ *
+ * The second word that attaches. Cyrillic writes the people plural apart
+ * (багш нар) and it is the suffix the registry joins with MVS: the owner ruled
+ * on 2026-10-23 that -нар/-нэр is "always written apart, after MVS", so багш
+ * нар is `baγsi-nar`, what багшнар already was. The same letters are the sun,
+ * `naran`, which stays an ordinary word after a plain space.
+ *
+ * The host decides, and nothing else is guessed at: a word for a person
+ * (`PEOPLE`, or an agent noun in -гч) or someone's name. Anything else keeps
+ * the sun, so a missing plural is a missing row and never a lost sun.
  */
 
 import { harmonyOf } from './chars.js';
+import {
+  NAMES,
+  NOT_NAMES,
+  PEOPLE,
+  PLURAL_FORMS,
+  SUN_AGENTS,
+  SUN_NEXT,
+  SUNLIT_NEXT,
+} from './data/people-plural.js';
+import { buildCandidates } from './generate.js';
 import { normalizeWord } from './normalize.js';
 import { toScript } from './romanize.js';
-import type { Candidate, Token } from './types.js';
+import type { Candidate, ConvertOptions, Token } from './types.js';
 
 /** U+180E, written as an escape and never as a literal — see CLAUDE.md. */
 const MVS = '\u180E';
@@ -64,6 +86,76 @@ const PARTICLES: ReadonlyMap<string, { masculine: string; feminine: string }> = 
   ['ч', { masculine: 'ču', feminine: 'čü' }],
 ]);
 
+const previous = (tokens: readonly Token[], index: number): Token | undefined => tokens[index - 1];
+
+/** The word one gap before `index`, or `undefined`. */
+function wordBefore(tokens: readonly Token[], index: number): number | undefined {
+  if (previous(tokens, index)?.kind !== 'space') return undefined;
+  return tokens[index - 2]?.kind === 'word' ? index - 2 : undefined;
+}
+
+const nextWord = (tokens: readonly Token[], index: number): string | undefined => {
+  const next = tokens[index + 1]?.kind === 'space' ? tokens[index + 2] : undefined;
+  return next?.kind === 'word' ? normalizeWord(next.text) : undefined;
+};
+
+const CAPITALISED = /^\p{Lu}\p{Ll}/u;
+const INITIAL = /^\p{Lu}\p{Ll}?$/u;
+
+/**
+ * Endings a name in front of the plural cannot have: the cases but the dative
+ * (Говийн нар, Хөвсгөлөөс нар), and the verb forms that qualify the sun.
+ */
+const NOT_A_NAME =
+  /(?:ийн|ын|йн|ны|ний|ийг|ыг|аас|ээс|оос|өөс|аар|ээр|оор|өөр|тай|тэй|той|[сдх](?:ан|эн|он|өн)|[дл][аэоө]г|х)$/u;
+
+/** Where a capital may be the sentence's and not a name's. */
+function startsSentence(tokens: readonly Token[], index: number): boolean {
+  const before = previous(tokens, index);
+  if (before === undefined) return true;
+  const mark = before.kind === 'space' ? tokens[index - 2] : before;
+  if (before.kind === 'space' && before.text.includes('\n')) return true;
+  if (mark === undefined) return true;
+  return mark.kind === 'punctuation' && !/^[,\-‐‑–]$/u.test(mark.text);
+}
+
+/** Д. Амгалан, Д.Амгалан: the capital after an initial is a name's. */
+function followsInitial(tokens: readonly Token[], index: number): boolean {
+  const dot = previous(tokens, index)?.kind === 'space' ? index - 2 : index - 1;
+  return tokens[dot]?.text === '.' && INITIAL.test(tokens[dot - 1]?.text ?? '');
+}
+
+function isName(tokens: readonly Token[], index: number): boolean {
+  const text = tokens[index]?.text ?? '';
+  const word = normalizeWord(text);
+  if (!CAPITALISED.test(text)) return false;
+  if (NAMES.has(word)) return true;
+  if (NOT_NAMES.has(word) || NOT_A_NAME.test(word)) return false;
+  if (followsInitial(tokens, index)) return true;
+  // Opening a sentence, only a word no dictionary knows, whole or as a stem:
+  // Нямдорж нар, but not Одоо нар.
+  const attested = buildCandidates(word).filter((c) => c.provenance !== 'guess');
+  if (startsSentence(tokens, index)) return attested.length === 0;
+  // Elsewhere a known word may be a name too (Болд, Дорж), unless it is only
+  // known with a case peeled off it: Монголд, Говьд.
+  return attested.length === 0 || attested.some((c) => c.segmentation.suffixes.length === 0);
+}
+
+const isPerson = (word: string): boolean =>
+  PEOPLE.has(word) || (word.length > 3 && word.endsWith('гч') && !SUN_AGENTS.has(word));
+
+/** Is this нар the plural of the word before it, and not the sun? */
+function isPluralOf(tokens: readonly Token[], host: number, index: number): boolean {
+  if (previous(tokens, index)?.text.includes('\n')) return false;
+  const text = tokens[index]?.text ?? '';
+  const form = normalizeWord(text);
+  const next = nextWord(tokens, index) ?? '';
+  if (form === 'нар' && SUN_NEXT.some((start) => next.startsWith(start))) return false;
+  if (form === 'нарт' && SUNLIT_NEXT.some((start) => next.startsWith(start))) return false;
+  if (isPerson(normalizeWord(tokens[host]?.text ?? ''))) return true;
+  return text === text.toLowerCase() && isName(tokens, host);
+}
+
 /**
  * The word this particle attaches to, or `undefined` when there is none.
  *
@@ -74,11 +166,24 @@ const PARTICLES: ReadonlyMap<string, { masculine: string; feminine: string }> = 
 function hostOf(tokens: readonly Token[], index: number): Token | undefined {
   const token = tokens[index];
   if (token === undefined || token.kind !== 'word') return undefined;
-  if (!PARTICLES.has(normalizeWord(token.text))) return undefined;
-  const gap = tokens[index - 1];
-  if (gap === undefined || gap.kind !== 'space') return undefined;
-  const host = tokens[index - 2];
-  return host !== undefined && host.kind === 'word' ? host : undefined;
+  const word = normalizeWord(token.text);
+  if (!PARTICLES.has(word) && !PLURAL_FORMS.has(word)) return undefined;
+  const host = wordBefore(tokens, index);
+  if (host === undefined) return undefined;
+  if (PLURAL_FORMS.has(word) && !isPluralOf(tokens, host, index)) return undefined;
+  return tokens[host];
+}
+
+function classicalOf(word: string, host: Token, options: ConvertOptions): string {
+  const plural = PLURAL_FORMS.get(word);
+  if (plural !== undefined) {
+    return plural.replace('+', options.stylisticSuffixes === 'joined' ? '-' : '');
+  }
+  const forms = PARTICLES.get(word) as { masculine: string; feminine: string };
+  // Harmony is read off the host's Cyrillic, which is where it is legible;
+  // `harmonyOf` returns neutral for words with no harmonic vowel, and neutral
+  // takes the front form.
+  return harmonyOf(normalizeWord(host.text)) === 'masculine' ? forms.masculine : forms.feminine;
 }
 
 /**
@@ -88,26 +193,22 @@ function hostOf(tokens: readonly Token[], index: number): Token | undefined {
  * One candidate, not several: the reader gave a rule, not a preference, and
  * offering `či` alongside it would let the ranker reinstate the pronoun.
  */
-export function particleCandidate(tokens: readonly Token[], index: number): Candidate | undefined {
+export function particleCandidate(
+  tokens: readonly Token[],
+  index: number,
+  options: ConvertOptions = {},
+): Candidate | undefined {
   const host = hostOf(tokens, index);
   if (host === undefined) return undefined;
-  const token = tokens[index] as Token;
-  const forms = PARTICLES.get(normalizeWord(token.text)) as {
-    masculine: string;
-    feminine: string;
-  };
-  // Harmony is read off the host's Cyrillic, which is where it is legible;
-  // `harmonyOf` returns neutral for words with no harmonic vowel, and neutral
-  // takes the front form.
-  const classical =
-    harmonyOf(normalizeWord(host.text)) === 'masculine' ? forms.masculine : forms.feminine;
+  const word = normalizeWord((tokens[index] as Token).text);
+  const classical = classicalOf(word, host, options);
   return {
     classical,
     script: toScript(classical),
     prior: 1,
     confidence: 0,
     provenance: 'lexicon',
-    segmentation: { stem: normalizeWord(token.text), suffixes: [] },
+    segmentation: { stem: word, suffixes: [] },
   };
 }
 

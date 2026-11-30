@@ -1895,3 +1895,31 @@ Still wrong, and not this rule's to fix: the voluntative (дуулъя, хэль
 stem vowel + `y-a`/`y-e`, not `i`), and an и-final stem whose suffix Cyrillic
 merges into иа (тамхиа, салхиар), which the segmenter misses. Numbers in the
 0.7.0 CHANGELOG entry.
+
+## нар, the plural and the sun — 2026-12-01
+
+Asked for by the owner on 2026-11-30: багш нар and дүү нар gave the sun.
+
+- **The connector is MVS.** Ruled by the owner on 2026-10-23: "the plural
+  -нар/-нэр is always written apart, after MVS (`baγsi-nar`)". The national rule
+  has нар written following, as the cases are, and does not name a character;
+  the mongol-bichig registry lists nar with the MVS join, and багшнар
+  `baγsi-nar` was already a reader's ruling here. The parallel lyrics write a
+  plain space, but they are another converter's output.
+- **The host decides.** Монгол толь has the two as separate entries, НАР I and
+  II: the plural goes only with some nouns for people, and after a proper name
+  means "and the others". `particles.ts` holds the rule and
+  `data/people-plural.ts` the rows. Where the host is in neither, нар is the sun.
+- **What only the sun does outranks the host**: бид нар мандахыг is `bide naran
+  manduqu-yi`. жаргах and гарах are not such words, because people do both.
+- **One form after either harmony.** дүү нар is `degüü-nar`. The registry has
+  `ner` for feminine hosts against Cyrillic нэр; every parallel line writes nar
+  for нар after дүү, эгч, бид and тэд. Not asked of a reader.
+
+Over 79,071 lyric lines, 601 changed, all of them with a нар after a person;
+the one doubtful is бид нартай нис. Of the lyric tokens the reference reads as
+the plural, 115 stay the sun here: nearly all are the sun after all (мандах
+нарыг), and 14 or so are people no row names, mostly slang.
+
+Still open: the hosts -чууд and -чид, which are plural already; хүн нар, охин
+нар and хань нар, which are left the sun; дүүний, the colloquial genitive.

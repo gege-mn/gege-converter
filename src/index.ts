@@ -57,7 +57,7 @@ export function analyze(text: string, options: ConvertOptions = {}): AnalyzedTok
 
     // A particle whose form depends on the word before it is the one place a
     // reading cannot be built from the token alone — see `particles.ts`.
-    const particle = particleCandidate(tokens, index);
+    const particle = particleCandidate(tokens, index, options);
     if (particle !== undefined) return { token, candidates: [{ ...particle, confidence: 1 }] };
 
     let candidates = buildCandidates(token.text, options);

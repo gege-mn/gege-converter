@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.2 — 2026-12-01
 
 **дүү is degüü.** дүү converts to `degüü`, the younger sibling (owner,
 2026-11-30: «the only correct spelling is degüü when it means 'younger
@@ -8,6 +8,16 @@ sibling'»), so дүүгийн is `degüü-yin`, дүүд `degüü-dü` and дү
 It was the harvest's `d1ēü`, the grain measure, which is now the second
 reading. The headwords that begin with дүү (дүүч, дүүрэг, дүүрэн, дүүжин) are
 unchanged.
+
+**нар after a person is the plural.** багш нар, дүү нар and та нар gave the
+sun, `naran`. After a word for a person or a name, нар is now the plural
+`nar`, joined to the word before with MVS as багшнар already was: `baγsi-nar`,
+`degüü-nar`, `ta-nar`, and with its endings багш нарын `baγsi-nar-un`, та нарт
+`ta-nar-tu`, найз нартай `naiǰa-nartai`. As with ч, the space before it
+becomes the connector and the plural is its one candidate. Everywhere else нар
+is the sun as before (өглөөний нар, нар мандах, бид нар мандахыг харав). A
+person is read from a list (`src/data/people-plural.ts`), the ending -гч, or a
+capital that can only be a name; a host none of these knows keeps the sun.
 
 ## 0.8.1 — 2026-11-09
 
